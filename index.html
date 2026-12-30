@@ -117,7 +117,7 @@
             color: var(--border-hover);
             cursor: pointer;
             line-height: 0;
-            transition: color 0.3s;
+            transition: none; /* buttons never fade */
         }
 
         .menu-btn:hover,
@@ -159,12 +159,17 @@
             background: var(--border);
         }
 
+        .qr-link {
+            display: block;
+            width: 160px;
+            margin: 0 auto;
+            flex-shrink: 0;
+        }
+
         .qr {
             display: block;
             width: 160px;
             height: 160px;
-            margin: 0 auto;
-            flex-shrink: 0;
         }
 
         .about {
@@ -176,8 +181,9 @@
             color: var(--text-dim);
         }
 
-        .version {
+        .credit {
             font-size: 11px;
+            line-height: 1.5;
             text-align: center;
             color: var(--text-dim);
         }
@@ -201,7 +207,7 @@
             text-decoration: none;
             text-align: center;
             cursor: pointer;
-            transition: all 0.3s;
+            transition: none; /* buttons never fade */
         }
 
         .btn {
@@ -252,6 +258,13 @@
 
         .panel .btn {
             width: 100%;
+        }
+
+        /* a link does not centre its text in height, a button does */
+        .panel a.btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         input[type="range"] {
@@ -458,14 +471,21 @@
     </header>
 
     <div class="panel" id="panel" hidden>
-        <img src="pteroscillator-QRcode.svg" class="qr" width="160" height="160" alt="QR code to pteroscillator.github.io">
-        <div class="about">
+        <a class="qr-link" href="https://pteroscillator.github.io/"><img src="pteroscillator-QRcode.svg" class="qr" width="160" height="160" alt="QR code to pteroscillator.github.io"></a>
+        <a class="btn" href="https://pteroscillator.github.io/">Home</a>
+
+        <div class="panel-section about">
             <p>Balls fall and bounce in a box, and every hit on the floor, the walls or another ball makes a sound. The floor has the lowest note, the walls play a fifth above it, and two balls that touch make a short, high click. The harder the hit, the louder the sound.</p>
             <p>The balls start to move at once. Press Start, or Space, to hear them.</p>
             <p>Add or remove balls, and change the gravity: at 0, they float and never stop. With Auto Replace on, a ball that comes to rest is replaced by a new one. The R key throws new balls.</p>
         </div>
-        <a class="btn exit-link" href="https://pteroscillator.github.io/">Exit</a>
-        <p class="version">v1.0.0</p>
+
+        <div class="panel-section credit">
+            <div>
+                <p>by pteroscillator</p>
+                <p>v1.0.1</p>
+            </div>
+        </div>
     </div>
 
     <div class="container">
